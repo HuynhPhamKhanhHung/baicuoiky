@@ -1,0 +1,328 @@
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.4) blur(4px);
+  transform: scale(1.1);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+  max-width: 900px;
+  padding: 0 2rem;
+}
+
+/* Text đổi màu liên tục */
+.color-changing-text {
+  font-size: 5rem;
+  font-weight: 800;
+  background: linear-gradient(
+    45deg,
+    #ff6b6b,
+    #4ecdc4,
+    #45b7d1,
+    #96ceb4,
+    #feca57,
+    #ff9ff3,
+    #54a0ff,
+    #5f27cd
+  );
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 3s ease infinite;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 255, 255, 0.3);
+  display: inline-block;
+}
+
+.hero-title {
+  margin-bottom: 0.5rem;
+  line-height: 1;
+}
+
+.hero-subtitle {
+  font-size: 4rem;
+  margin-bottom: 0.5rem;
+  line-height: 1;
+}
+
+.hero-brand {
+  font-size: 6rem;
+  margin-bottom: 2rem;
+  line-height: 1;
+}
+
+/* Rainbow text animation */
+.rainbow-text {
+  font-size: 6rem;
+  font-weight: 900;
+  background: linear-gradient(
+    90deg,
+    #ff0000,
+    #ff8000,
+    #ffff00,
+    #00ff00,
+    #00ffff,
+    #0000ff,
+    #8000ff,
+    #ff0080
+  );
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: rainbow 2s linear infinite;
+  text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.9),
+    0 0 30px rgba(255, 255, 255, 0.4);
+  display: inline-block;
+  letter-spacing: 2px;
+}
+
+/* Mô tả */
+.hero-description {
+  font-size: 1.8rem;
+  margin-bottom: 3rem;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 255, 255, 0.4);
+  opacity: 0.95;
+  font-weight: 500;
+  line-height: 1.6;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 1rem 2rem;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Nút CTA với hiệu ứng cầu vồng */
+.cta-button.rainbow-glow {
+  display: inline-block;
+  padding: 1.5rem 4rem;
+  background: linear-gradient(
+    45deg,
+    #ff6b6b,
+    #4ecdc4,
+    #45b7d1,
+    #96ceb4,
+    #feca57,
+    #ff9ff3,
+    #54a0ff,
+    #5f27cd
+  );
+  background-size: 400% 400%;
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 255, 255, 0.3);
+  border: 3px solid rgba(255, 255, 255, 0.5);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+  animation: gradientShift 3s ease infinite;
+}
+
+.cta-button.rainbow-glow:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 255, 255, 0.5);
+  animation: gradientShift 1s ease infinite;
+}
+
+/* Feature icons đổi màu */
+.feature-icon.color-changing {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  animation: colorChange 4s ease-in-out infinite;
+  filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Section title */
+.section-title.rainbow-text {
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 3rem;
+  font-weight: 700;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Animations */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes rainbow {
+  0% {
+    background-position: 0% 50%;
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: hue-rotate(180deg);
+  }
+  100% {
+    background-position: 0% 50%;
+    filter: hue-rotate(360deg);
+  }
+}
+
+@keyframes colorChange {
+  0% {
+    color: #ff6b6b;
+    transform: scale(1);
+  }
+  25% {
+    color: #4ecdc4;
+    transform: scale(1.1);
+  }
+  50% {
+    color: #45b7d1;
+    transform: scale(1.2);
+  }
+  75% {
+    color: #feca57;
+    transform: scale(1.1);
+  }
+  100% {
+    color: #ff6b6b;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+}
+
+/* Feature items */
+.feature {
+  text-align: center;
+  padding: 2.5rem 2rem;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.feature:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  border-color: #ff6b6b;
+}
+
+.feature h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: #333;
+  font-weight: 700;
+}
+
+.feature p {
+  color: #666;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .color-changing-text {
+    font-size: 3rem;
+  }
+
+  .hero-subtitle {
+    font-size: 2.5rem;
+  }
+
+  .rainbow-text {
+    font-size: 3.5rem;
+  }
+
+  .hero-description {
+    font-size: 1.3rem;
+    padding: 0.8rem 1.5rem;
+  }
+
+  .cta-button.rainbow-glow {
+    padding: 1.2rem 2.5rem;
+    font-size: 1.2rem;
+  }
+
+  .section-title.rainbow-text {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .color-changing-text {
+    font-size: 2.2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.8rem;
+  }
+
+  .rainbow-text {
+    font-size: 2.5rem;
+  }
+
+  .hero-description {
+    font-size: 1.1rem;
+    padding: 0.6rem 1rem;
+  }
+
+  .cta-button.rainbow-glow {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+  }
+
+  .section-title.rainbow-text {
+    font-size: 1.8rem;
+  }
+
+  .feature {
+    padding: 2rem 1rem;
+  }
+
+  .feature-icon.color-changing {
+    font-size: 3rem;
+  }
+}
